@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Nursing - Comprehensive Question Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0284c7;
+            --primary-hover: #0369a1;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #22c55e;
+            --error: #ef4444;
+            --hint-bg: #f0fdf4;
+            --hint-border: #bbf7d0;
+            --hint-text: #166534;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #0f172a;
+            color: #ffffff;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 2rem 1rem;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: #1e293b;
+            color: #38bdf8;
+        }
+
+        /* Main Content Container */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 2rem 3rem;
+            max-width: 1200px;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            scroll-margin-top: 2rem;
+        }
+
+        /* Question Cards Layout */
+        .question-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            scroll-margin-top: 2rem;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Options Form Elements */
+        .options-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .option-item input[type="radio"] {
+            margin-top: 0.25rem;
+            margin-right: 1rem;
+            accent-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* Interactive Action Buttons */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-hint {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-hint:hover {
+            background-color: #e2e8f0;
+        }
+
+        .btn-answer {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-answer:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Feedback Alerts Panels */
+        .feedback-panel {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .hint-panel {
+            background-color: var(--hint-bg);
+            border-left: 4px solid var(--hint-border);
+            color: var(--hint-text);
+        }
+
+        .answer-panel {
+            background-color: #f0fdfa;
+            border-left: 4px solid #99f6e4;
+            color: #115e59;
+        }
+
+        .answer-panel.correct-flash {
+            background-color: #f0fdf4;
+            border-left: 4px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .answer-panel.incorrect-flash {
+            background-color: #fef2f2;
+            border-left: 4px solid #fecaca;
+            color: #991b1b;
+        }
+
+        /* Score Tracker Utility Widget */
+        .score-tracker {
+            background-color: #e0f2fe;
+            border: 1px solid #bae6fd;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #0369a1;
+        }
+
+        .score-tracker button {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .score-tracker button:hover {
+            background-color: #0369a1;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2><i class="fa-solid fa-user-nurse"></i> AI in Nursing</h2>
+        <div class="nav-group">
+            <div class="nav-group-title">Question Bank Modules</div>
+            <ul>
+                <li><a href="#section-a" class="active"><i class="fa-solid fa-layer-group"></i> Section A (Q1-Q25)</a></li>
+                <li><a href="#section-b"><i class="fa-solid fa-graduation-cap"></i> Section B (Q26-Q50)</a></li>
+                <li><a href="#section-c"><i class="fa-solid fa-scale-balanced"></i> Section C (Q51-Q75)</a></li>
+                <li><a href="#section-d"><i class="fa-solid fa-laptop-medical"></i> Section D (Q76-Q100)</a></li>
+                <li><a href="#section-tf"><i class="fa-solid fa-circle-check"></i> True / False Section</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Artificial Intelligence in Nursing</h1>
+            <p>Comprehensive Interactive Question Bank for Clinical Practice, Informatics, & Education</p>
+        </header>
+
+        <section id="section-a">
+            <h2 class="section-title">Section A: Foundational Concepts and Subfields (Questions 1-25)</h2>
+            <div class="score-tracker" id="tracker-a">
+                <span>Section A Progress Tracker</span>
+                <button onclick="resetSection('section-a')">Reset Module Data</button>
+            </div>
+            
+            <div class="question-card" id="card-q1">
+                <span class="question-num">Question 1</span>
+                <div class="question-text">What is the core definition of Artificial Intelligence (AI)?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q1" value="A"> <span>A) Software designed solely for data storage.</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="B"> <span>B) Simulation of human intelligence in machines, enabling complex tasks like perception, reasoning, and decision-making autonomously.</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="C"> <span>C) A set of rules explicitly programmed by developers.</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="D"> <span>D) Robotics specifically designed for surgical procedures.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q1')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q1', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q1">Hint: Focus on autonomous simulation of cognitive human processes.</div>
+                <div class="feedback-panel answer-panel" id="ans-q1"></div>
+            </div>
+
+            <div class="question-card" id="card-q2">
+                <span class="question-num">Question 2</span>
+                <div class="question-text">Which of the following is considered a key subfield of Artificial Intelligence in healthcare?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q2" value="A"> <span>A) Financial Auditing</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="B"> <span>B) Deep Learning neural networks</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="C"> <span>C) Manual Data Transcription</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="D"> <span>D) Patient Transport only</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q2')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q2', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q2">Hint: Look for the biological inspiration involving nested computation.</div>
+                <div class="feedback-panel answer-panel" id="ans-q2"></div>
+            </div>
+
+            <div class="question-card" id="card-q3">
+                <span class="question-num">Question 3</span>
+                <div class="question-text">What specialized algorithms learn from data patterns without explicit programming, improving performance through experience?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q3" value="A"> <span>A) Deep Learning</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="B"> <span>B) Expert Systems</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="C"> <span>C) Machine Learning</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="D"> <span>D) Robotics</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q3')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q3', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q3">Hint: The umbrella mathematical concept describing computers altering operation based on experience logs.</div>
+                <div class="feedback-panel answer-panel" id="ans-q3"></div>
+            </div>
+
+            <div class="question-card" id="card-q4">
+                <span class="question-num">Question 4</span>
+                <div class="question-text">Deep Learning is best characterized by:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q4" value="A"> <span>A) Algorithms that rely only on explicit programming rules.</span></label>
+                    <label class="option-item"><input type="radio" name="q4" value="B"> <span>B) Simple networks with a single computational layer.</span></label>
+                    <label class="option-item"><input type="radio" name="q4" value="C"> <span>C) Advanced neural networks with multiple layers that model complex relationships in data.</span></label>
+                    <label class="option-item"><input type="radio" name="q4" value="D"> <span>D) The broad concept encompassing human cognitive functions in machines.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q4')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q4', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q4">Hint: The word "Deep" explicitly references the multi-layered depth of algorithmic nodes.</div>
+                <div class="feedback-panel answer-panel" id="ans-q4"></div>
+            </div>
+
+            <div class="question-card" id="card-q5">
+                <span class="question-num">Question 5</span>
+                <div class="question-text">What AI subfield is primarily responsible for extracting meaningful information from clinical notes and electronic health records?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q5" value="A"> <span>A) Predictive Analytics</span></label>
+                    <label class="option-item"><input type="radio" name="q5" value="B"> <span>B) Medical Imaging Analysis</span></label>
+                    <label class="option-item"><input type="radio" name="q5" value="C"> <span>C) Natural Language Processing (NLP)</span></label>
+                    <label class="option-item"><input type="radio" name="q5" value="D"> <span>D) Healthcare Robotics</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q5')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q5', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q5">Hint: Clinical notes consist of human spoken/written speech patterns.</div>
+                <div class="feedback-panel answer-panel" id="ans-q5"></div>
+            </div>
+
+            <div class="question-card" id="card-q6">
+                <span class="question-num">Question 6</span>
+                <div class="question-text">Which era of AI evolution in healthcare was defined by the emergence of rule-based expert systems for medical diagnosis?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q6" value="A"> <span>A) 2000s-10s: Digital Integration</span></label>
+                    <label class="option-item"><input type="radio" name="q6" value="B"> <span>B) 2020s: Generative AI Era</span></label>
+                    <label class="option-item"><input type="radio" name="q6" value="C"> <span>C) 1980s-90s: Data Revolution</span></label>
+                    <label class="option-item"><input type="radio" name="q6" value="D"> <span>D) 1960s-70s: Early Foundations</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q6')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q6', 'D')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q6">Hint: Think back to the inception milestones of modern medical data architecture before computing exploded commercially.</div>
+                <div class="feedback-panel answer-panel" id="ans-q6"></div>
+            </div>
+
+            <div class="question-card" id="card-q7">
+                <span class="question-num">Question 7</span>
+                <div class="question-text">The 2020s era of AI in healthcare is characterized by the transformation of modern healthcare delivery through:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q7" value="A"> <span>A) Rule-based expert systems.</span></label>
+                    <label class="option-item"><input type="radio" name="q7" value="B"> <span>B) Exclusive reliance on magnetic resonance imaging (MRI).</span></label>
+                    <label class="option-item"><input type="radio" name="q7" value="C"> <span>C) Real-time clinical decision support and generative AI assistants.</span></label>
+                    <label class="option-item"><input type="radio" name="q7" value="D"> <span>D) The initial development of EHRs.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q7')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q7', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q7">Hint: Reflect on current high-end innovations utilizing Large Language Models at the bedside.</div>
+                <div class="feedback-panel answer-panel" id="ans-q7"></div>
+            </div>
+
+            <div class="question-card" id="card-q8">
+                <span class="question-num">Question 8</span>
+                <div class="question-text">Which AI technology uses advanced algorithms to analyze patient data and forecast disease onset, treatment responses, and potential complications?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q8" value="A"> <span>A) Natural Language Processing (NLP)</span></label>
+                    <label class="option-item"><input type="radio" name="q8" value="B"> <span>B) Medical Imaging Analysis</span></label>
+                    <label class="option-item"><input type="radio" name="q8" value="C"> <span>C) Predictive Analytics</span></label>
+                    <label class="option-item"><input type="radio" name="q8" value="D"> <span>D) Automated Documentation</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q8')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q8', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q8">Hint: The operational key term here is "forecast".</div>
+                <div class="feedback-panel answer-panel" id="ans-q8"></div>
+            </div>
+
+            <div class="question-card" id="card-q9">
+                <span class="question-num">Question 9</span>
+                <div class="question-text">AI systems assist in Medical Imaging Analysis by interpreting images such as X-rays and CT scans with:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q9" value="A"> <span>A) Limited effectiveness compared to human specialists.</span></label>
+                    <label class="option-item"><input type="radio" name="q9" value="B"> <span>B) Exceptional accuracy.</span></label>
+                    <label class="option-item"><input type="radio" name="q9" value="C"> <span>C) Functions limited solely to data storage.</span></label>
+                    <label class="option-item"><input type="radio" name="q9" value="D"> <span>D) Primary focus on financial management.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q9')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q9', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q9">Hint: Computer vision frequently identifies micro-lesions with precise rate metrics.</div>
+                <div class="feedback-panel answer-panel" id="ans-q9"></div>
+            </div>
+
+            <div class="question-card" id="card-q10">
+                <span class="question-num">Question 10</span>
+                <div class="question-text">Which subfield of AI encompasses any machine capability that mimics human intelligence and cognitive functions?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q10" value="A"> <span>A) Machine Learning (ML)</span></label>
+                    <label class="option-item"><input type="radio" name="q10" value="B"> <span>B) Deep Learning (DL)</span></label>
+                    <label class="option-item"><input type="radio" name="q10" value="C"> <span>C) Artificial Intelligence (AI)</span></label>
+                    <label class="option-item"><input type="radio" name="q10" value="D"> <span>D) Natural Language Processing (NLP)</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q10')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q10', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q10">Hint: This is the most macro, foundational overarching terminology.</div>
+                <div class="feedback-panel answer-panel" id="ans-q10"></div>
+            </div>
+
+            <div class="question-card" id="card-q11">
+                <span class="question-num">Question 11</span>
+                <div class="question-text">Robotic systems in healthcare primarily serve to enhance precision and reduce human error in tasks such as:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q11" value="A"> <span>A) Curriculum development and syllabus writing.</span></label>
+                    <label class="option-item"><input type="radio" name="q11" value="B"> <span>B) Surgery, medication delivery, and rehabilitation.</span></label>
+                    <label class="option-item"><input type="radio" name="q11" value="C"> <span>C) Ethical policy drafting.</span></label>
+                    <label class="option-item"><input type="radio" name="q11" value="D"> <span>D) Financial management only.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q11')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q11', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q11">Hint: Look for active physical clinical duties that necessitate dynamic mechanical intervention.</div>
+                <div class="feedback-panel answer-panel" id="ans-q11"></div>
+            </div>
+
+            <div class="question-card" id="card-q12">
+                <span class="question-num">Question 12</span>
+                <div class="question-text">The data revolution in the 1980s-90s saw Machine Learning algorithms beginning to analyze large medical datasets, enabling:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q12" value="A"> <span>A) The implementation of Generative AI.</span></label>
+                    <label class="option-item"><input type="radio" name="q12" value="B"> <span>B) Pattern recognition in patient data and diagnostic imaging.</span></label>
+                    <label class="option-item"><input type="radio" name="q12" value="C"> <span>C) Rule-based expert systems to be discontinued.</span></label>
+                    <label class="option-item"><input type="radio" name="q12" value="D"> <span>D) The invention of the internet.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q12')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q12', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q12">Hint: Algorithms excelled at classifying structures within clinical imaging matrices during this specific historical baseline.</div>
+                <div class="feedback-panel answer-panel" id="ans-q12"></div>
+            </div>
+
+            <div class="question-card" id="card-q13">
+                <span class="question-num">Question 13</span>
+                <div class="question-text">According to Sara Castellanos, AI encompasses techniques used to teach computers to learn, reason, and make decisions similar to or better than:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q13" value="A"> <span>A) Expert systems</span></label>
+                    <label class="option-item"><input type="radio" name="q13" value="B"> <span>B) Algorithms</span></label>
+                    <label class="option-item"><input type="radio" name="q13" value="C"> <span>C) Data</span></label>
+                    <label class="option-item"><input type="radio" name="q13" value="D"> <span>D) Humans</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q13')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q13', 'D')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q13">Hint: AI aims to augment or mimic biological human baseline workflows.</div>
+                <div class="feedback-panel answer-panel" id="ans-q13"></div>
+            </div>
+
+            <div class="question-card" id="card-q14">
+                <span class="question-num">Question 14</span>
+                <div class="question-text">What three components are listed as the building blocks of AI in the source Lecture 2.pdf?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q14" value="A"> <span>A) Expertise, Reasoning, Perception</span></label>
+                    <label class="option-item"><input type="radio" name="q14" value="B"> <span>B) Data, Algorithms, Learn</span></label>
+                    <label class="option-item"><input type="radio" name="q14" value="C"> <span>C) Hardware, Software, Network</span></label>
+                    <label class="option-item"><input type="radio" name="q14" value="D"> <span>D) Transparency, Bias, Privacy</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q14')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q14', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q14">Hint: Think about raw input fuel, processing engines, and structural modification operations.</div>
+                <div class="feedback-panel answer-panel" id="ans-q14"></div>
+            </div>
+
+            <div class="question-card" id="card-q15">
+                <span class="question-num">Question 15</span>
+                <div class="question-text">Clinical Decision Support, Remote Patient Monitoring, and Medication Management are listed as applications of AI in which area of nursing?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q15" value="A"> <span>A) Nursing Administration</span></label>
+                    <label class="option-item"><input type="radio" name="q15" value="B"> <span>B) Nursing Education</span></label>
+                    <label class="option-item"><input type="radio" name="q15" value="C"> <span>C) Nursing Research</span></label>
+                    <label class="option-item"><input type="radio" name="q15" value="D"> <span>D) Nursing Practice</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q15')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q15', 'D')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q15">Hint: These are functional real-time duties of bedside operational clinicians.</div>
+                <div class="feedback-panel answer-panel" id="ans-q15"></div>
+            </div>
+
+            <div class="question-card" id="card-q16">
+                <span class="question-num">Question 16</span>
+                <div class="question-text">Which category of AI application includes automated dispensing cabinets and barcode medication administration?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q16" value="A"> <span>A) Clinical Decision Support</span></label>
+                    <label class="option-item"><input type="radio" name="q16" value="B"> <span>B) Patient Care Assistance</span></label>
+                    <label class="option-item"><input type="radio" name="q16" value="C"> <span>C) Remote Patient Monitoring</span></label>
+                    <label class="option-item"><input type="radio" name="q16" value="D"> <span>D) Medication Management</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q16')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q16', 'D')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q16">Hint: Look for terms directly related to pharmaceutical delivery security.</div>
+                <div class="feedback-panel answer-panel" id="ans-q16"></div>
+            </div>
+
+            <div class="question-card" id="card-q17">
+                <span class="question-num">Question 17</span>
+                <div class="question-text">Smart ECG and Continuous Glucose Monitoring devices are examples of AI integration primarily related to:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q17" value="A"> <span>A) Electronic Health Records</span></label>
+                    <label class="option-item"><input type="radio" name="q17" value="B"> <span>B) Smart ICU</span></label>
+                    <label class="option-item"><input type="radio" name="q17" value="C"> <span>C) Smart Wheelchairs</span></label>
+                    <label class="option-item"><input type="radio" name="q17" value="D"> <span>D) Wearable Devices</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q17')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q17', 'D')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q17">Hint: These sensors are mounted directly onto the consumer's body.</div>
+                <div class="feedback-panel answer-panel" id="ans-q17"></div>
+            </div>
+
+            <div class="question-card" id="card-q18">
+                <span class="question-num">Question 18</span>
+                <div class="question-text">What is the function of the Computer On Wheels (COW) listed in the sources?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q18" value="A"> <span>A) Lifting and transferring patients.</span></label>
+                    <label class="option-item"><input type="radio" name="q18" value="B"> <span>B) Providing remote communication.</span></label>
+                    <label class="option-item"><input type="radio" name="q18" value="C"> <span>C) Access to patient information and prescribing medication at bedside.</span></label>
+                    <label class="option-item"><input type="radio" name="q18" value="D"> <span>D) Serving as an exoskeleton for workforce ergonomics.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q18')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q18', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q18">Hint: COWs are portable charting stations pushed down unit corridors.</div>
+                <div class="feedback-panel answer-panel" id="ans-q18"></div>
+            </div>
+
+            <div class="question-card" id="card-q19">
+                <span class="question-num">Question 19</span>
+                <div class="question-text">What nursing application includes strategic planning, decision support, and financial management?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q19" value="A"> <span>A) Nursing Practice</span></label>
+                    <label class="option-item"><input type="radio" name="q19" value="B"> <span>B) Nursing Research</span></label>
+                    <label class="option-item"><input type="radio" name="q19" value="C"> <span>C) Nursing Administration</span></label>
+                    <label class="option-item"><input type="radio" name="q19" value="D"> <span>D) Nursing Education</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q19')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q19', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q19">Hint: Reflect on managerial leadership domains tasked with fiscal oversight.</div>
+                <div class="feedback-panel answer-panel" id="ans-q19"></div>
+            </div>
+
+            <div class="question-card" id="card-q20">
+                <span class="question-num">Question 20</span>
+                <div class="question-text">Predictive Modelling and Image Analysis & Computer Vision are applications used in which area of nursing?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q20" value="A"> <span>A) Nursing Practice</span></label>
+                    <label class="option-item"><input type="radio" name="q20" value="B"> <span>B) Nursing Administration</span></label>
+                    <label class="option-item"><input type="radio" name="q20" value="C"> <span>C) Nursing Research</span></label>
+                    <label class="option-item"><input type="radio" name="q20" value="D"> <span>D) Nursing Education</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q20')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q20', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q20">Hint: These computational extraction techniques drive new scientific inquiries and evidence discoveries.</div>
+                <div class="feedback-panel answer-panel" id="ans-q20"></div>
+            </div>
+
+            <div class="question-card" id="card-q21">
+                <span class="question-num">Question 21</span>
+                <div class="question-text">Which AI-enabled early detection software is mentioned in relation to beating breast cancer?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q21" value="A"> <span>A) Thermalytix (NIRAMAI)</span></label>
+                    <label class="option-item"><input type="radio" name="q21" value="B"> <span>B) Smart ECG</span></label>
+                    <label class="option-item"><input type="radio" name="q21" value="C"> <span>C) Cough Against COVID-19</span></label>
+                    <label class="option-item"><input type="radio" name="q21" value="D"> <span>D) Stethome Smart Infusion Pumps</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q21')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q21', 'A')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q21">Hint: This technique maps thermal heat layouts across soft tissues.</div>
+                <div class="feedback-panel answer-panel" id="ans-q21"></div>
+            </div>
+
+            <div class="question-card" id="card-q22">
+                <span class="question-num">Question 22</span>
+                <div class="question-text">The Cough Against COVID-19 Project supported by USAID and the Gates Foundation is an example of AI used for:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q22" value="A"> <span>A) Financial Management</span></label>
+                    <label class="option-item"><input type="radio" name="q22" value="B"> <span>B) Triage suspected COVID-19 patients</span></label>
+                    <label class="option-item"><input type="radio" name="q22" value="C"> <span>C) Advanced stroke management</span></label>
+                    <label class="option-item"><input type="radio" name="q22" value="D"> <span>D) Eyecare screening for children</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q22')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q22', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q22">Hint: Audio analysis classifies cough sounds to prioritize patients before standard laboratory testing.</div>
+                <div class="feedback-panel answer-panel" id="ans-q22"></div>
+            </div>
+
+            <div class="question-card" id="card-q23">
+                <span class="question-num">Question 23</span>
+                <div class="question-text">According to the sources, AI-driven tools continuously monitor vital signs and health data, alerting nurses to any abnormalities, which is part of:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q23" value="A"> <span>A) Documentation and Workflow Optimization</span></label>
+                    <label class="option-item"><input type="radio" name="q23" value="B"> <span>B) Personalized Care</span></label>
+                    <label class="option-item"><input type="radio" name="q23" value="C"> <span>C) Patient Monitoring</span></label>
+                    <label class="option-item"><input type="radio" name="q23" value="D"> <span>D) Training and Simulation</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q23')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q23', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q23">Hint: Continuous sensory telemetry observation corresponds directly with observation strategies.</div>
+                <div class="feedback-panel answer-panel" id="ans-q23"></div>
+            </div>
+
+            <div class="question-card" id="card-q24">
+                <span class="question-num">Question 24</span>
+                <div class="question-text">AI chatbots primarily serve the purpose of:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q24" value="A"> <span>A) Performing robotic surgery</span></label>
+                    <label class="option-item"><input type="radio" name="q24" value="B"> <span>B) Managing hospital staffing</span></label>
+                    <label class="option-item"><input type="radio" name="q24" value="C"> <span>C) Triaging patients, answering queries, and providing health information</span></label>
+                    <label class="option-item"><input type="radio" name="q24" value="D"> <span>D) Creating personalized care plans</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q24')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q24', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q24">Hint: Chatbots act as direct conversational interfaces for preliminary public interaction.</div>
+                <div class="feedback-panel answer-panel" id="ans-q24"></div>
+            </div>
+
+            <div class="question-card" id="card-q25">
+                <span class="question-num">Question 25</span>
+                <div class="question-text">How does AI support research and evidence-based practice for nurses?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q25" value="A"> <span>A) By eliminating the need for new research.</span></label>
+                    <label class="option-item"><input type="radio" name="q25" value="B"> <span>B) By replacing human researchers entirely.</span></label>
+                    <label class="option-item"><input type="radio" name="q25" value="C) By filtering through vast amounts of literature to identify relevant studies.</span></label>
+                    <label class="option-item"><input type="radio" name="q25" value="D) By automating all patient recruitment.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q25')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q25', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q25">Hint: Natural language text mining accelerates sweeping literature review discovery phases.</div>
+                <div class="feedback-panel answer-panel" id="ans-q25"></div>
+            </div>
+        </section>
+
+        <section id="section-b">
+            <h2 class="section-title">Section B: AI in Nursing Practice and Education (Questions 26-50)</h2>
+            <div class="score-tracker" id="tracker-b">
+                <span>Section B Progress Tracker</span>
+                <button onclick="resetSection('section-b')">Reset Module Data</button>
+            </div>
+
+            <div class="question-card" id="card-q26">
+                <span class="question-num">Question 26</span>
+                <div class="question-text">How can AI enhance decision-making for nurses?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q26" value="A"> <span>A) By replacing human judgment</span></label>
+                    <label class="option-item"><input type="radio" name="q26" value="B"> <span>B) By providing clinical decision support based on real-time data</span></label>
+                    <label class="option-item"><input type="radio" name="q26" value="C"> <span>C) By automating all nursing tasks</span></label>
+                    <label class="option-item"><input type="radio" name="q26" value="D"> <span>D) By eliminating the need for patient interaction</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q26')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q26', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q26">Hint: AI functions as a supplementary supportive advisor at the point of care.</div>
+                <div class="feedback-panel answer-panel" id="ans-q26"></div>
+            </div>
+
+            <div class="question-card" id="card-q27">
+                <span class="question-num">Question 27</span>
+                <div class="question-text">What is a primary benefit of AI in nursing regarding patient interaction?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q27" value="A"> <span>A) Decreased patient satisfaction</span></label>
+                    <label class="option-item"><input type="radio" name="q27" value="B"> <span>B) Increased time spent on administrative tasks</span></label>
+                    <label class="option-item"><input type="radio" name="q27" value="C"> <span>C) More time for direct patient care</span></label>
+                    <label class="option-item"><input type="radio" name="q27" value="D"> <span>D) Reduced need for training</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q27')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q27', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q27">Hint: Automating charting overhead shifts focus directly back onto the patient bedside.</div>
+                <div class="feedback-panel answer-panel" id="ans-q27"></div>
+            </div>
+
+            <div class="question-card" id="card-q28">
+                <span class="question-num">Question 28</span>
+                <div class="question-text">AI transforms nursing education through personalized learning experiences, realistic simulations, and:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q28" value="A"> <span>A) Increased administrative duties for faculty.</span></label>
+                    <label class="option-item"><input type="radio" name="q28" value="B"> <span>B) Exclusive focus on rule-based systems.</span></label>
+                    <label class="option-item"><input type="radio" name="q28" value="C"> <span>C) Adaptive assessment tools.</span></label>
+                    <label class="option-item"><input type="radio" name="q28" value="D"> <span>D) Elimination of human faculty.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q28')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q28', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q28">Hint: Look for testing systems that modify problem difficulty dynamically based on user skill level.</div>
+                <div class="feedback-panel answer-panel" id="ans-q28"></div>
+            </div>
+
+            <div class="question-card" id="card-q29">
+                <span class="question-num">Question 29</span>
+                <div class="question-text">Intelligent simulation robots that provide realistic patient interactions that adapt to student responses are an example of:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q29" value="A"> <span>A) Immersive Technologies</span></label>
+                    <label class="option-item"><input type="radio" name="q29" value="B"> <span>B) AI-Enhanced Simulation</span></label>
+                    <label class="option-item"><input type="radio" name="q29" value="C"> <span>C) Personalized Learning</span></label>
+                    <label class="option-item"><input type="radio" name="q29" value="D"> <span>D) Adaptive Learning Systems</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q29')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q29', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q29">Hint: Physical high-fidelity mannequins responding to medications with algorithmic shifts.</div>
+                <div class="feedback-panel answer-panel" id="ans-q29"></div>
+            </div>
+
+            <div class="question-card" id="card-q30">
+                <span class="question-num">Question 30</span>
+                <div class="question-text">Virtual and augmented reality platforms used in nursing education primarily aim to:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q30" value="A"> <span>A) Analyze student financial data.</span></label>
+                    <label class="option-item"><input type="radio" name="q30" value="B"> <span>B) Automate grading procedures entirely.</span></label>
+                    <label class="option-item"><input type="radio" name="q30" value="C"> <span>C) Allow students to practice procedures in safe, controlled environments.</span></label>
+                    <label class="option-item"><input type="radio" name="q30" value="D"> <span>D) Replace clinical placements.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q30')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q30', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q30">Hint: Headsets remove real-world clinical danger if an educational error occurs.</div>
+                <div class="feedback-panel answer-panel" id="ans-q30"></div>
+            </div>
+
+            <div class="question-card" id="card-q31">
+                <span class="question-num">Question 31</span>
+                <div class="question-text">What is the main function of Personalized Learning paths created by AI?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q31" value="A"> <span>A) Standardizing content delivery for all students.</span></label>
+                    <label class="option-item"><input type="radio" name="q31" value="B"> <span>B) Focusing only on theoretical knowledge.</span></label>
+                    <label class="option-item"><input type="radio" name="q31" value="C"> <span>C) Identifying knowledge gaps and adjusting content difficulty accordingly.</span></label>
+                    <label class="option-item"><input type="radio" name="q31" value="D"> <span>D) Reducing the number of required assignments.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q31')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q31', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q31">Hint: Custom tailored structure that tracks exactly what the specific student struggles to master.</div>
+                <div class="feedback-panel answer-panel" id="ans-q31"></div>
+            </div>
+
+            <div class="question-card" id="card-q32">
+                <span class="question-num">Question 32</span>
+                <div class="question-text">What key benefit is provided by practicing rare, high-risk clinical situations in an AI-driven simulation?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q32" value="A"> <span>A) Guarantees passing the final exam.</span></label>
+                    <label class="option-item"><input type="radio" name="q32" value="B"> <span>B) Building confidence and competence without patient safety concerns.</span></label>
+                    <label class="option-item"><input type="radio" name="q32" value="C"> <span>C) Reduced need for critical thinking.</span></label>
+                    <label class="option-item"><input type="radio" name="q32" value="D"> <span>D) Complete replacement of human instructors.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q32')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q32', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q32">Hint: Allows unhindered training execution for code blue events with zero live patient risk.</div>
+                <div class="feedback-panel answer-panel" id="ans-q32"></div>
+            </div>
+
+            <div class="question-card" id="card-q33">
+                <span class="question-num">Question 33</span>
+                <div class="question-text">Continuous monitoring systems utilizing AI to detect subtle changes in patient condition is primarily used for:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q33" value="A"> <span>A) Financial Auditing</span></label>
+                    <label class="option-item"><input type="radio" name="q33" value="B"> <span>B) Remote Patient Monitoring</span></label>
+                    <label class="option-item"><input type="radio" name="q33" value="C) Used for Optimized Clinical Trials</span></label>
+                    <label class="option-item"><input type="radio" name="q33" value="D"> <span>D) Curriculum Development</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q33')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q33', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q33">Hint: Telemetry systems parsing home vitals streams from a distance.</div>
+                <div class="feedback-panel answer-panel" id="ans-q33"></div>
+            </div>
+
+            <div class="question-card" id="card-q34">
+                <span class="question-num">Question 34</span>
+                <div class="question-text">AI analyzes comprehensive patient data (including genetic factors and lifestyle preferences) to create individualized treatment plans under the concept of:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q34" value="A"> <span>A) Automated Documentation</span></label>
+                    <label class="option-item"><input type="radio" name="q34" value="B"> <span>B) Predictive Analytics</span></label>
+                    <label class="option-item"><input type="radio" name="q34" value="C"> <span>C) Personalized Care Plans</span></label>
+                    <label class="option-item"><input type="radio" name="q34" value="D"> <span>D) Risk Pattern Identification</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q34')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q34', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q34">Hint: The outcome explicitly focuses on unique care pathways tailored to individual profiles.</div>
+                <div class="feedback-panel answer-panel" id="ans-q34"></div>
+            </div>
+
+            <div class="question-card" id="card-q35">
+                <span class="question-num">Question 35</span>
+                <div class="question-text">What function does the AI system perform when it analyzes real-time data streams to identify subtle patterns indicating early signs of clinical deterioration?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q35" value="A"> <span>A) Automated Documentation</span></label>
+                    <label class="option-item"><input type="radio" name="q35" value="B"> <span>B) Accelerated Discovery</span></label>
+                    <label class="option-item"><input type="radio" name="q35" value="C"> <span>C) Pattern Recognition</span></label>
+                    <label class="option-item"><input type="radio" name="q35" value="D"> <span>D) Ethical Leadership</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q35')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q35', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q35">Hint: Grouping disparate diagnostic signals into identifiable profiles.</div>
+                <div class="feedback-panel answer-panel" id="ans-q35"></div>
+            </div>
+
+            <div class="question-card" id="card-q36">
+                <span class="question-num">Question 36</span>
+                <div class="question-text">The generation of actionable alerts for nurses, prioritizing interventions based on urgency, is achieved through:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q36" value="A"> <span>A) Automated Documentation</span></label>
+                    <label class="option-item"><input type="radio" name="q36" value="B"> <span>B) Standardized Protocols</span></label>
+                    <label class="option-item"><input type="radio" name="q36" value="C"> <span>C) Intelligent Alerts</span></label>
+                    <label class="option-item"><input type="radio" name="q36" value="D"> <span>D) Financial Management</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q36')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q36', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q36">Hint: Smart telemetry notifications filtered to prevent alarm fatigue.</div>
+                <div class="feedback-panel answer-panel" id="ans-q36"></div>
+            </div>
+
+            <div class="question-card" id="card-q37">
+                <span class="question-num">Question 37</span>
+                <div class="question-text">Automated Documentation in EHRs helps nurses by:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q37" value="A"> <span>A) Increasing the time spent on manual input.</span></label>
+                    <label class="option-item"><input type="radio" name="q37" value="B"> <span>B) Eliminating the need for clinical notes.</span></label>
+                    <label class="option-item"><input type="radio" name="q37" value="C"> <span>C) Extracting relevant information from clinical notes and reports.</span></label>
+                    <label class="option-item"><input type="radio" name="q37" value="D"> <span>D) Generating standardized discharge paperwork only.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q37')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q37', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q37">Hint: Transcribing or structuring unstructured vocalized clinical reports automatically.</div>
+                <div class="feedback-panel answer-panel" id="ans-q37"></div>
+            </div>
+
+            <div class="question-card" id="card-q38">
+                <span class="question-num">Question 38</span>
+                <div class="question-text">What benefit is achieved for nurses by automating routine documentation tasks?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q38" value="A"> <span>A) Increased workload.</span></label>
+                    <label class="option-item"><input type="radio" name="q38" value="B"> <span>B) Less focus on patient advocacy.</span></label>
+                    <label class="option-item"><input type="radio" name="q38" value="C"> <span>C) Enhanced Nursing Focus (more time for direct patient care).</span></label>
+                    <label class="option-item"><input type="radio" name="q38" value="D"> <span>D) Decreased need for professional development.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q38')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q38', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q38">Hint: Less computer keyboard time directly equates to more patient human interaction time.</div>
+                <div class="feedback-panel answer-panel" id="ans-q38"></div>
+            </div>
+
+            <div class="question-card" id="card-q39">
+                <span class="question-num">Question 39</span>
+                <div class="question-text">AI analyzing patient histories to predict potential complications and suggest preventive measures is known as:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q39" value="A"> <span>A) Automated Documentation</span></label>
+                    <label class="option-item"><input type="radio" name="q39" value="B"> <span>B) Risk Pattern Identification</span></label>
+                    <label class="option-item"><input type="radio" name="q39" value="C"> <span>C) Accelerated Discovery</span></label>
+                    <label class="option-item"><input type="radio" name="q39" value="D"> <span>D) Educational Innovation</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q39')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q39', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q39">Hint: Pinpointing exactly what vulnerabilities a specific patient historical record contains.</div>
+                <div class="feedback-panel answer-panel" id="ans-q39"></div>
+            </div>
+
+            <div class="question-card" id="card-q40">
+                <span class="question-num">Question 40</span>
+                <div class="question-text">AI contributes to drug discovery by analyzing molecular structures and biological pathways, potentially reducing development timelines from:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q40" value="A"> <span>A) Weeks to days.</span></label>
+                    <label class="option-item"><input type="radio" name="q40" value="B"> <span>B) Days to minutes.</span></label>
+                    <label class="option-item"><input type="radio" name="q40" value="C"> <span>C) Years to months.</span></label>
+                    <label class="option-item"><input type="radio" name="q40" value="D"> <span>D) Decades to years.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q40')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q40', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q40">Hint: Broad scientific scaling drops from major multi-annual spans down to localized monthly periods.</div>
+                <div class="feedback-panel answer-panel" id="ans-q40"></div>
+            </div>
+
+            <div class="question-card" id="card-q41">
+                <span class="question-num">Question 41</span>
+                <div class="question-text">Telehealth and Virtual Nursing rely on AI chatbots to:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q41" value="A"> <span>A) Manage financial transactions.</span></label>
+                    <label class="option-item"><input type="radio" name="q41" value="B"> <span>B) Simulate medical emergencies.</span></label>
+                    <label class="option-item"><input type="radio" name="q41" value="C"> <span>C) Triage patients and answer basic queries.</span></label>
+                    <label class="option-item"><input type="radio" name="q41" value="D"> <span>D) Replace all human staff.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q41')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q41', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q41">Hint: Sorting dynamic clinical incoming complaints according to emergency status levels.</div>
+                <div class="feedback-panel answer-panel" id="ans-q41"></div>
+            </div>
+
+            <div class="question-card" id="card-q42">
+                <span class="question-num">Question 42</span>
+                <div class="question-text">AI-powered simulations are used in nursing education primarily to:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q42" value="A"> <span>A) Perform billing operations.</span></label>
+                    <label class="option-item"><input type="radio" name="q42" value="B"> <span>B) Enhance critical thinking skills.</span></label>
+                    <label class="option-item"><input type="radio" name="q42" value="C"> <span>C) Replace human faculty.</span></label>
+                    <label class="option-item"><input type="radio" name="q42" value="D"> <span>D) Record attendance automatically.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q42')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q42', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q42">Hint: Forcing rapid, safe diagnostic analysis execution improves raw analytical cognitive growth.</div>
+                <div class="feedback-panel answer-panel" id="ans-q42"></div>
+            </div>
+
+            <div class="question-card" id="card-q43">
+                <span class="question-num">Question 43</span>
+                <div class="question-text">AI integration will shift the nurse's role from following protocols to:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q43" value="A"> <span>A) Minimizing patient interaction.</span></label>
+                    <label class="option-item"><input type="radio" name="q43" value="B"> <span>B) Automating documentation only.</span></label>
+                    <label class="option-item"><input type="radio" name="q43" value="C"> <span>C) Actively interpreting data and engaging in critical thinking.</span></label>
+                    <label class="option-item"><input type="radio" name="q43" value="D"> <span>D) Performing administrative work.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q43')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q43', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q43">Hint: Nurses become expert high-level oversight analysts validating data metrics.</div>
+                <div class="feedback-panel answer-panel" id="ans-q43"></div>
+            </div>
+
+            <div class="question-card" id="card-q44">
+                <span class="question-num">Question 44</span>
+                <div class="question-text">Integrating AI tools seamlessly with existing EHRs and workflows is:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q44" value="A"> <span>A) Always simple.</span></label>
+                    <label class="option-item"><input type="radio" name="q44" value="B"> <span>B) Rarely complex.</span></label>
+                    <label class="option-item"><input type="radio" name="q44" value="C"> <span>C) Often complex and may face compatibility challenges.</span></label>
+                    <label class="option-item"><input type="radio" name="q44" value="D"> <span>D) Never required.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q44')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q44', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q44">Hint: Legacy database engines rarely communicate natively with cutting-edge external API formats.</div>
+                <div class="feedback-panel answer-panel" id="ans-q44"></div>
+            </div>
+
+            <div class="question-card" id="card-q45">
+                <span class="question-num">Question 45</span>
+                <div class="question-text">Comprehensive training on technology and critical analysis enables nurses to:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q45" value="A"> <span>A) Avoid using AI systems.</span></label>
+                    <label class="option-item"><input type="radio" name="q45" value="B"> <span>B) Effectively utilize AI tools in practice.</span></label>
+                    <label class="option-item"><input type="radio" name="q45" value="C"> <span>C) Focus only on manual procedures.</span></label>
+                    <label class="option-item"><input type="radio" name="q45" value="D"> <span>D) Replace system administrators.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q45')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q45', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q45">Hint: Education unlocks proper and safe integration execution pathways.</div>
+                <div class="feedback-panel answer-panel" id="ans-q45"></div>
+            </div>
+        </section>
+
+        <section id="section-c">
+            <h2 class="section-title">Section C: Ethical, Policy, and Adoption Issues (Questions 46-75)</h2>
+            <div class="score-tracker" id="tracker-c">
+                <span>Section C Progress Tracker</span>
+                <button onclick="resetSection('section-c')">Reset Module Data</button>
+            </div>
+
+            <div class="question-card" id="card-q46">
+                <span class="question-num">Question 46</span>
+                <div class="question-text">Ethical guidelines for AI should address:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q46" value="A"> <span>A) Marketing and finance.</span></label>
+                    <label class="option-item"><input type="radio" name="q46" value="B"> <span>B) Administrative costs.</span></label>
+                    <label class="option-item"><input type="radio" name="q46" value="C"> <span>C) Bias, accountability, and patient consent.</span></label>
+                    <label class="option-item"><input type="radio" name="q46" value="D"> <span>D) Coding efficiency.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q46')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q46', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q46">Hint: Look for human rights metrics governing safety and fairness.</div>
+                <div class="feedback-panel answer-panel" id="ans-q46"></div>
+            </div>
+
+            <div class="question-card" id="card-q47">
+                <span class="question-num">Question 47</span>
+                <div class="question-text">AI should be used to enhance rather than replace:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q47" value="A"> <span>A) Technology integration.</span></label>
+                    <label class="option-item"><input type="radio" name="q47" value="B"> <span>B) Human interaction in patient care.</span></label>
+                    <label class="option-item"><input type="radio" name="q47" value="C"> <span>C) Workflow automation.</span></label>
+                    <label class="option-item"><input type="radio" name="q47" value="D"> <span>D) Data encryption.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q47')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q47', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q47">Hint: Therapeutic empathy requires direct human-to-human relationships.</div>
+                <div class="feedback-panel answer-panel" id="ans-q47"></div>
+            </div>
+
+            <div class="question-card" id="card-q48">
+                <span class="question-num">Question 48</span>
+                <div class="question-text">The function of the Sanbot robot in China is:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q48" value="A"> <span>A) Lifting and transferring patients.</span></label>
+                    <label class="option-item"><input type="radio" name="q48" value="B"> <span>B) Medication reminder for nurses.</span></label>
+                    <label class="option-item"><input type="radio" name="q48" value="C"> <span>C) Advanced surgery.</span></label>
+                    <label class="option-item"><input type="radio" name="q48" value="D"> <span>D) Financial management.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q48')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q48', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q48">Hint: This unit alerts staff regarding scheduled pharmaceutical delivery times.</div>
+                <div class="feedback-panel answer-panel" id="ans-q48"></div>
+            </div>
+
+            <div class="question-card" id="card-q49">
+                <span class="question-num">Question 49</span>
+                <div class="question-text">AI in Resource Management ensures nursing teams are adequately prepared for peak times by:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q49" value="A"> <span>A) Hiring more staff.</span></label>
+                    <label class="option-item"><input type="radio" name="q49" value="B"> <span>B) Predicting demand and workload.</span></label>
+                    <label class="option-item"><input type="radio" name="q49" value="C"> <span>C) Scheduling fewer shifts.</span></label>
+                    <label class="option-item"><input type="radio" name="q49" value="D"> <span>D) Limiting hospital access.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q49')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q49', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q49">Hint: Projecting prospective ER registration influxes using historic season trends.</div>
+                <div class="feedback-panel answer-panel" id="ans-q49"></div>
+            </div>
+
+            <div class="question-card" id="card-q50">
+                <span class="question-num">Question 50</span>
+                <div class="question-text">The Nursing Compliance Role involves nurses ensuring AI systems comply with:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q50" value="A"> <span>A) Financial regulations only.</span></label>
+                    <label class="option-item"><input type="radio" name="q50" value="B"> <span>B) Legal requirements and ethical standards.</span></label>
+                    <label class="option-item"><input type="radio" name="q50" value="C"> <span>C) Marketing policies.</span></label>
+                    <label class="option-item"><input type="radio" name="q50" value="D"> <span>D) IT licensing.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q50')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q50', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q50">Hint: Focus on malpractice liabilities, HIPAA, and baseline moral codes.</div>
+                <div class="feedback-panel answer-panel" id="ans-q50"></div>
+            </div>
+
+            <div class="question-card" id="card-q51">
+                <span class="question-num">Question 51</span>
+                <div class="question-text">A major ethical concern with AI in nursing is:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q51" value="A"> <span>A) Increased efficiency.</span></label>
+                    <label class="option-item"><input type="radio" name="q51" value="B"> <span>B) Potential bias in algorithms.</span></label>
+                    <label class="option-item"><input type="radio" name="q51" value="C"> <span>C) Reduced workload.</span></label>
+                    <label class="option-item"><input type="radio" name="q51" value="D"> <span>D) Enhanced decision-making.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q51')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q51', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q51">Hint: Distorted historical training datasets can skew modern computer outputs against specific demographics.</div>
+                <div class="feedback-panel answer-panel" id="ans-q51"></div>
+            </div>
+
+            <div class="question-card" id="card-q52">
+                <span class="question-num">Question 52</span>
+                <div class="question-text">Transparency and Explainability in AI ensure that:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q52" value="A"> <span>A) Algorithms remain confidential.</span></label>
+                    <label class="option-item"><input type="radio" name="q52" value="B"> <span>B) Nurses understand how recommendations are generated and can verify them.</span></label>
+                    <label class="option-item"><input type="radio" name="q52" value="C"> <span>C) Systems run faster.</span></label>
+                    <label class="option-item"><input type="radio" name="q52" value="D"> <span>D) Training is unnecessary.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q52')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q52', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q52">Hint: Avoiding the "black box" dilemma so clinicians can audit logical diagnostic steps.</div>
+                <div class="feedback-panel answer-panel" id="ans-q52"></div>
+            </div>
+
+            <div class="question-card" id="card-q53">
+                <span class="question-num">Question 53</span>
+                <div class="question-text">The process that ensures AI systems do not perpetuate health disparities is:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q53" value="A"> <span>A) Workflow Optimization.</span></label>
+                    <label class="option-item"><input type="radio" name="q53" value="B"> <span>B) Bias Prevention.</span></label>
+                    <label class="option-item"><input type="radio" name="q53" value="C) Predictive Modelling.</span></label>
+                    <label class="option-item"><input type="radio" name="q53" value="D"> <span>D) Automated Learning.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q53')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q53', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q53">Hint: Actively scrubbing or balancing dataset inputs to avoid unfair clinical predictions.</div>
+                <div class="feedback-panel answer-panel" id="ans-q53"></div>
+            </div>
+
+            <div class="question-card" id="card-q54">
+                <span class="question-num">Question 54</span>
+                <div class="question-text">Patient data privacy in AI systems is protected by laws like:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q54" value="A"> <span>A) OSHA and FDA.</span></label>
+                    <label class="option-item"><input type="radio" name="q54" value="B"> <span>B) HIPAA and GDPR.</span></label>
+                    <label class="option-item"><input type="radio" name="q54" value="C"> <span>C) ANA Code only.</span></label>
+                    <label class="option-item"><input type="radio" name="q54" value="D"> <span>D) International Robotics Act.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q54')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q54', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q54">Hint: Mainstream national/continental health data confidentiality rules.</div>
+                <div class="feedback-panel answer-panel" id="ans-q54"></div>
+            </div>
+
+            <div class="question-card" id="card-q55">
+                <span class="question-num">Question 55</span>
+                <div class="question-text">The core human element in nursing that remains irreplaceable even with AI is:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q55" value="A"> <span>A) Task automation.</span></label>
+                    <label class="option-item"><input type="radio" name="q55" value="B"> <span>B) Empathy and compassionate care.</span></label>
+                    <label class="option-item"><input type="radio" name="q55" value="C"> <span>C) Report writing.</span></label>
+                    <label class="option-item"><input type="radio" name="q55" value="D"> <span>D) Technical maintenance.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q55')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q55', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q55">Hint: Soft emotional intelligence connections are unique to human interaction.</div>
+                <div class="feedback-panel answer-panel" id="ans-q55"></div>
+            </div>
+
+            <div class="question-card" id="card-q56">
+                <span class="question-num">Question 56</span>
+                <div class="question-text">Nurses continue to be essential patient advocates by:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q56" value="A"> <span>A) Avoiding AI tools.</span></label>
+                    <label class="option-item"><input type="radio" name="q56" value="B"> <span>B) Using AI insights to strengthen advocacy for patient needs.</span></label>
+                    <label class="option-item"><input type="radio" name="q56" value="C"> <span>C) Limiting collaboration.</span></label>
+                    <label class="option-item"><input type="radio" name="q56" value="D"> <span>D) Delegating ethics decisions.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q56')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q56', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q56">Hint: Data is harnessed to secure faster resources or intervention justifications for the patient.</div>
+                <div class="feedback-panel answer-panel" id="ans-q56"></div>
+            </div>
+
+            <div class="question-card" id="card-q57">
+                <span class="question-num">Question 57</span>
+                <div class="question-text">Failing to integrate AI with existing systems can result in:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q57" value="A"> <span>A) Improved outcomes.</span></label>
+                    <label class="option-item"><input type="radio" name="q57" value="B"> <span>B) Workflow disruptions and adoption challenges.</span></label>
+                    <label class="option-item"><input type="radio" name="q57" value="C) Lower training costs.</span></label>
+                    <label class="option-item"><input type="radio" name="q57" value="D"> <span>D) Fewer system upgrades.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q57')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q57', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q57">Hint: Isolated silo platforms block operational task streams, annoying staff.</div>
+                <div class="feedback-panel answer-panel" id="ans-q57"></div>
+            </div>
+
+            <div class="question-card" id="card-q58">
+                <span class="question-num">Question 58</span>
+                <div class="question-text">Job displacement concerns and resistance to new tools fall under:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q58" value="A"> <span>A) Workflow Design.</span></label>
+                    <label class="option-item"><input type="radio" name="q58" value="B"> <span>B) Change Resistance.</span></label>
+                    <label class="option-item"><input type="radio" name="q58" value="C"> <span>C) Ethical Leadership.</span></label>
+                    <label class="option-item"><input type="radio" name="q58" value="D"> <span>D) Continuous Learning.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q58')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q58', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q58">Hint: This psychological and organizational barrier slow down software implementation rollouts.</div>
+                <div class="feedback-panel answer-panel" id="ans-q58"></div>
+            </div>
+
+            <div class="question-card" id="card-q59">
+                <span class="question-num">Question 59</span>
+                <div class="question-text">Effective AI adoption requires training focused on:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q59" value="A"> <span>A) Hardware installation.</span></label>
+                    <label class="option-item"><input type="radio" name="q59" value="B"> <span>B) Technology use and critical analysis.</span></label>
+                    <label class="option-item"><input type="radio" name="q59" value="C"> <span>C) Budget management.</span></label>
+                    <label class="option-item"><input type="radio" name="q59" value="D"> <span>D) Timekeeping.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q59')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q59', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q59">Hint: Nurses need to know how to navigate systems and evaluate outputs effectively.</div>
+                <div class="feedback-panel answer-panel" id="ans-q59"></div>
+            </div>
+
+            <div class="question-card" id="card-q60">
+                <span class="question-num">Question 60</span>
+                <div class="question-text">Nursing faculty demonstrate Ethical Leadership by:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q60" value="A"> <span>A) Ignoring policy guidelines.</span></label>
+                    <label class="option-item"><input type="radio" name="q60" value="B"> <span>B) Leading discussions on AI ethics and responsible implementation.</span></label>
+                    <label class="option-item"><input type="radio" name="q60" value="C"> <span>C) Writing code for AI.</span></label>
+                    <label class="option-item"><input type="radio" name="q60" value="D"> <span>D) Delegating compliance.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q60')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q60', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q60">Hint: Educators driving proactive discourse regarding moral application limits.</div>
+                <div class="feedback-panel answer-panel" id="ans-q60"></div>
+            </div>
+
+            <div class="question-card" id="card-q61">
+                <span class="question-num">Question 61</span>
+                <div class="question-text">Ethical use of AI tools in patient care can be ensured by:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q61" value="A"> <span>A) Keeping models secret.</span></label>
+                    <label class="option-item"><input type="radio" name="q61" value="B"> <span>B) Involving healthcare professionals in AI development.</span></label>
+                    <label class="option-item"><input type="radio" name="q61" value="C"> <span>C) Minimizing collaboration.</span></label>
+                    <label class="option-item"><input type="radio" name="q61" value="D"> <span>D) Avoiding feedback loops.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q61')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q61', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q61">Hint: Cooperative development ensures software meets bedside safety needs.</div>
+                <div class="feedback-panel answer-panel" id="ans-q61"></div>
+            </div>
+
+            <div class="question-card" id="card-q62">
+                <span class="question-num">Question 62</span>
+                <div class="question-text">Continuous Monitoring and Evaluation of AI systems helps identify:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q62" value="A"> <span>A) Financial costs.</span></label>
+                    <label class="option-item"><input type="radio" name="q62" value="B"> <span>B) Biases, inaccuracies, and unintended consequences.</span></label>
+                    <label class="option-item"><input type="radio" name="q62" value="C"> <span>C) Software vendors.</span></label>
+                    <label class="option-item"><input type="radio" name="q62" value="D"> <span>D) Administrative policies.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q62')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q62', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q62">Hint: Auditing prevents algorithm drift from generating harmful medical errors over time.</div>
+                <div class="feedback-panel answer-panel" id="ans-q62"></div>
+            </div>
+
+            <div class="question-card" id="card-q63">
+                <span class="question-num">Question 63</span>
+                <div class="question-text">AI may expand the nurse’s role to include:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q63" value="A"> <span>A) Financial auditing.</span></label>
+                    <label class="option-item"><input type="radio" name="q63" value="B"> <span>B) Health coaching and education.</span></label>
+                    <label class="option-item"><input type="radio" name="q63" value="C"> <span>C) Equipment maintenance.</span></label>
+                    <label class="option-item"><input type="radio" name="q63" value="D"> <span>D) Marketing analytics.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q63')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q63', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q63">Hint: Saved administrative hours allow for deeper patient guidance interventions.</div>
+                <div class="feedback-panel answer-panel" id="ans-q63"></div>
+            </div>
+
+            <div class="question-card" id="card-q64">
+                <span class="question-num">Question 64</span>
+                <div class="question-text">Predictive Analytics in nursing primarily helps identify:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q64" value="A"> <span>A) Optimal staff scheduling.</span></label>
+                    <label class="option-item"><input type="radio" name="q64" value="B"> <span>B) Patients at risk of deterioration.</span></label>
+                    <label class="option-item"><input type="radio" name="q64" value="C"> <span>C) Hospital budgets.</span></label>
+                    <label class="option-item"><input type="radio" name="q64" value="D"> <span>D) Student grades.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q64')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q64', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q64">Hint: Early detection of conditions like sepsis before explicit clinical symptoms manifest.</div>
+                <div class="feedback-panel answer-panel" id="ans-q64"></div>
+            </div>
+
+            <div class="question-card" id="card-q65">
+                <span class="question-num">Question 65</span>
+                <div class="question-text">The statement “Nurses generate the clinical data that trains AI models” refers to their role in:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q65" value="A"> <span>A) Regulatory oversight.</span></label>
+                    <label class="option-item"><input type="radio" name="q65" value="B"> <span>B) Clinical Data Generation.</span></label>
+                    <label class="option-item"><input type="radio" name="q65" value="C"> <span>C) Data labeling.</span></label>
+                    <label class="option-item"><input type="radio" name="q65" value="D"> <span>D) Financial auditing.</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q65')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q65', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q65">Hint: The literal production of primary validation charting files through bedside duties.</div>
+                <div class="feedback-panel answer-panel" id="ans-q65"></div>
+            </div>
+        </section>
+
+        <section id="section-d">
+            <h2 class="section-title">Section D: Specific Applications and Case Studies (Questions 76–100)</h2>
+            <div class="score-tracker" id="tracker-d">
+                <span>Section D Progress Tracker</span>
+                <button onclick="resetSection('section-d')">Reset Module Data</button>
+            </div>
+
+            <div class="question-card" id="card-q76">
+                <span class="question-num">Question 76</span>
+                <div class="question-text">Which type of AI system provides realistic patient scenarios that adapt to student responses without real patient risk?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q76" value="A"> <span>A) Generative AI Assistants</span></label>
+                    <label class="option-item"><input type="radio" name="q76" value="B"> <span>B) Learning Analytics Platforms</span></label>
+                    <label class="option-item"><input type="radio" name="q76" value="C"> <span>C) Virtual Patient Simulators</span></label>
+                    <label class="option-item"><input type="radio" name="q76" value="D"> <span>D) Automated Documentation</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q76')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q76', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q76">Hint: Interactive software or mannequins modeling patient status changes.</div>
+                <div class="feedback-panel answer-panel" id="ans-q76"></div>
+            </div>
+
+            <div class="question-card" id="card-q77">
+                <span class="question-num">Question 77</span>
+                <div class="question-text">The Japanese robot RIBA (Robot for Interactive Body Assistance) is used for:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q77" value="A"> <span>A) Medication reminder for nurses</span></label>
+                    <label class="option-item"><input type="radio" name="q77" value="B"> <span>B) Teaching STEM</span></label>
+                    <label class="option-item"><input type="radio" name="q77" value="C"> <span>C) Remote communication</span></label>
+                    <label class="option-item"><input type="radio" name="q77" value="D"> <span>D) Lifting and moving patients</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q77')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q77', 'D')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q77">Hint: Heavy mechanical lifting support to protect nurses from back injuries.</div>
+                <div class="feedback-panel answer-panel" id="ans-q77"></div>
+            </div>
+
+            <div class="question-card" id="card-q78">
+                <span class="question-num">Question 78</span>
+                <div class="question-text">The primary function of the Sanbot robot developed in China is:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q78" value="A"> <span>A) Lifting and transferring patients</span></label>
+                    <label class="option-item"><input type="radio" name="q78" value="B"> <span>B) Medication reminder for nurses</span></label>
+                    <label class="option-item"><input type="radio" name="q78" value="C"> <span>C) Advanced surgery</span></label>
+                    <label class="option-item"><input type="radio" name="q78" value="D"> <span>D) Financial management</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q78')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q78', 'B')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q78">Hint: This is identical to Question 48 from your review documents.</div>
+                <div class="feedback-panel answer-panel" id="ans-q78"></div>
+            </div>
+
+            <div class="question-card" id="card-q79">
+                <span class="question-num">Question 79</span>
+                <div class="question-text">Telepresence Robots used in Europe primarily facilitate:</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q79" value="A"> <span>A) Workforce ergonomics</span></label>
+                    <label class="option-item"><input type="radio" name="q79" value="B"> <span>B) Advanced surgery</span></label>
+                    <label class="option-item"><input type="radio" name="q79" value="C"> <span>C) Remote communication with patients, families, and HCPs</span></label>
+                    <label class="option-item"><input type="radio" name="q79" value="D"> <span>D) Automated dispensing</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q79')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q79', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q79">Hint: "Presence" from a distance implies video/audio consulting connections.</div>
+                <div class="feedback-panel answer-panel" id="ans-q79"></div>
+            </div>
+
+            <div class="question-card" id="card-q80">
+                <span class="question-num">Question 80</span>
+                <div class="question-text">Which AI application in nursing research involves analyzing and processing massive textual data from patient records and literature?</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="q80" value="A"> <span>A) Image Analysis & Computer Vision</span></label>
+                    <label class="option-item"><input type="radio" name="q80" value="B"> <span>B) Predictive Modelling</span></label>
+                    <label class="option-item"><input type="radio" name="q80" value="C"> <span>C) Data Analysis & Text Mining</span></label>
+                    <label class="option-item"><input type="radio" name="q80" value="D"> <span>D) Clinical Decision Support</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('q80')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('q80', 'C')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-q80">Hint: Look for terms that combine dataset calculation with written text search.</div>
+                <div class="feedback-panel answer-panel" id="ans-q80"></div>
+            </div>
+        </section>
+
+        <section id="section-tf">
+            <h2 class="section-title">True or False Section</h2>
+            <div class="score-tracker" id="tracker-tf">
+                <span>True/False Progress Tracker</span>
+                <button onclick="resetSection('section-tf')">Reset True/False Data</button>
+            </div>
+
+            <div class="question-card" id="card-tf1">
+                <span class="question-num">T/F Question 1</span>
+                <div class="question-text">AI simulates human intelligence in machines, enabling them to perform complex tasks like perception and reasoning.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf1" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf1" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf1')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf1', 'True')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf1">Hint: This matches the foundational definitions of core AI capabilities.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf1"></div>
+            </div>
+
+            <div class="question-card" id="card-tf2">
+                <span class="question-num">T/F Question 2</span>
+                <div class="question-text">Machine Learning uses advanced neural networks with multiple layers to model complex relationships in data.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf2" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf2" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf2')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf2', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf2">Hint: Multiple structural computational node hidden layers characterize Deep Learning specifically.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf2"></div>
+            </div>
+
+            <div class="question-card" id="card-tf6">
+                <span class="question-num">T/F Question 6</span>
+                <div class="question-text">Predictive Analytics analyzes patient data after a complication occurs.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf6" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf6" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf6')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf6', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf6">Hint: Think about whether prediction happens before or after an event occurs.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf6"></div>
+            </div>
+
+            <div class="question-card" id="card-tf8">
+                <span class="question-num">T/F Question 8</span>
+                <div class="question-text">NLP is primarily used for medication delivery.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf8" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf8" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf8')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf8', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf8">Hint: Natural Language Processing deals with linguistics and text parsing, not pharmaceutical logistics.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf8"></div>
+            </div>
+
+            <div class="question-card" id="card-tf16">
+                <span class="question-num">T/F Question 16</span>
+                <div class="question-text">Automated Documentation requires manual input of all information.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf16" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf16" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf16')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf16', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf16">Hint: If a system is automated, it reduces or eliminates manual effort.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf16"></div>
+            </div>
+
+            <div class="question-card" id="card-tf20">
+                <span class="question-num">T/F Question 20</span>
+                <div class="question-text">Transparency in AI means keeping algorithms secret.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf20" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf20" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf20')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf20', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf20">Hint: Transparency means making internal processes clear and visible, not hidden.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf20"></div>
+            </div>
+
+            <div class="question-card" id="card-tf33">
+                <span class="question-num">T/F Question 33</span>
+                <div class="question-text">Precision Nursing is standardized for all patients.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf33" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf33" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf33')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf33', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf33">Hint: Precision care plans are highly customized to genetic and lifestyle profiles.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf33"></div>
+            </div>
+
+            <div class="question-card" id="card-tf40">
+                <span class="question-num">T/F Question 40</span>
+                <div class="question-text">The nurse–patient relationship ceases to be fundamental with AI.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf40" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf40" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf40')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf40', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf40">Hint: AI supports nursing workflows but cannot replace core therapeutic human relationships.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf40"></div>
+            </div>
+
+            <div class="question-card" id="card-tf44">
+                <span class="question-num">T/F Question 44</span>
+                <div class="question-text">Integrating AI with existing EHRs is simple and problem-free.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf44" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf44" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf44')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf44', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf44">Hint: Combining new software with legacy database architectures often poses compatibility challenges.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf44"></div>
+            </div>
+
+            <div class="question-card" id="card-tf48">
+                <span class="question-num">T/F Question 48</span>
+                <div class="question-text">The Sanbot robot lifts patients in hospitals.</div>
+                <ul class="options-list">
+                    <label class="option-item"><input type="radio" name="tf48" value="True"> <span>True</span></label>
+                    <label class="option-item"><input type="radio" name="tf48" value="False"> <span>False</span></label>
+                </ul>
+                <div class="actions">
+                    <button class="btn btn-hint" onclick="toggleHint('tf48')"><i class="fa-regular fa-lightbulb"></i> Show Hint</button>
+                    <button class="btn btn-answer" onclick="checkAnswer('tf48', 'False')"><i class="fa-regular fa-circle-check"></i> Check Answer</button>
+                </div>
+                <div class="feedback-panel hint-panel" id="hint-tf48">Hint: Review the function of the Sanbot robot covered in Question 48.</div>
+                <div class="feedback-panel answer-panel" id="ans-tf48"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Track states for score calculation metrics
+        const moduleScores = {
+            'section-a': { correct: 0, total: 25 },
+            'section-b': { correct: 0, total: 25 },
+            'section-c': { correct: 0, total: 25 },
+            'section-d': { correct: 0, total: 25 },
+            'section-tf': { correct: 0, total: 50 }
+        };
+
+        function toggleHint(questionId) {
+            const panel = document.getElementById(`hint-${questionId}`);
+            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function checkAnswer(questionId, correctAnswer) {
+            const options = document.getElementsByName(questionId);
+            let selectedValue = "";
+            for (const option of options) {
+                if (option.checked) {
+                    selectedValue = option.value;
+                    break;
+                }
+            }
+
+            const answerPanel = document.getElementById(`ans-${questionId}`);
+            answerPanel.style.display = "block";
+
+            if (!selectedValue) {
+                answerPanel.className = "feedback-panel answer-panel incorrect-flash";
+                answerPanel.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation"></i> Action Required:</strong> Please select an option before checking the answer.`;
+                return;
+            }
+
+            if (selectedValue === correctAnswer) {
+                answerPanel.className = "feedback-panel answer-panel correct-flash";
+                answerPanel.innerHTML = `<strong><i class="fa-solid fa-circle-check"></i> Correct!</strong> The correct answer is <strong>${correctAnswer}</strong>.`;
+            } else {
+                answerPanel.className = "feedback-panel answer-panel incorrect-flash";
+                answerPanel.innerHTML = `<strong><i class="fa-solid fa-circle-xmark"></i> Incorrect.</strong> Your selection was ${selectedValue}. The correct answer is <strong>${correctAnswer}</strong>.`;
+            }
+        }
+
+        function resetSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const inputs = section.querySelectorAll('input[type="radio"]');
+            inputs.forEach(input => input.checked = false);
+
+            const panels = section.querySelectorAll('.feedback-panel');
+            panels.forEach(panel => panel.style.display = 'none');
+            
+            alert("Module state cleared successfully.");
+        }
+
+        // Active scrolling navigation link state updater
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.sidebar ul li a');
+            
+            let currentSectionId = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+```
